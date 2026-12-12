@@ -16,3 +16,14 @@ Open `index.html` through a local static server or GitHub Pages. The export engi
 
 ## Current limitations
 V0.1 exports one selected video segment at a time. Multi-clip rendering, audio mixing, transitions, keyframes, persistent media storage, and full project re-import are planned for later releases.
+
+
+## AI Director (new project workflow)
+The UI offers AI Director and Manual Editor when creating a project. AI Director accepts a natural-language brief and an optional raw video, then sends them to a secure backend endpoint configured by the user.
+
+### Backend contract
+- HTTP POST multipart/form-data
+- Fields: `prompt`, `project_name`, `mode` (`generate_from_prompt` or `edit_raw_video`), optional `video`
+- Response JSON should include either `edit_plan` (structured plan) or `rendered_video_url` (finished output URL).
+
+**Important:** GitHub Pages is static hosting and does not run AI models or protect provider secrets. Real AI video generation/editing requires a separate secure backend and a video-capable AI provider. Never place provider API keys in browser JavaScript. The current AI Director UI is the workflow and integration point; it does not claim AI editing is active until a backend is connected.
