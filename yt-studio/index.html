@@ -8,7 +8,18 @@
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<div class="app-shell">
+<section class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-top"><a class="brand" href="#"><span class="brand-mark">YT</span><span>YT <b>STUDIO</b><small>VIDEO EDITOR</small></span></a><span class="welcome-version">V0.3 · DESKTOP & MOBILE</span></div>
+  <div class="welcome-main">
+    <div class="welcome-copy"><span class="eyebrow">YOUR CREATIVE WORKSPACE</span><h1>اصنع قصتك.<br><span>frame by frame.</span></h1><p>مساحة عمل للمونتاج، من أول فكرة لحد التصدير.</p>
+      <div class="welcome-actions"><button class="primary-btn" id="welcomeNew">＋ مشروع جديد</button><button class="welcome-secondary" id="welcomeOpen">فتح مشروع</button></div>
+    </div>
+    <div class="welcome-art"><div class="art-screen"><div class="art-screen-top"><i></i><i></i><i></i><span>YT STUDIO · EDITOR</span></div><div class="art-preview"><div class="art-play">▶</div><span>PREVIEW</span></div><div class="art-tracks"><div></div><div></div><div></div><div></div></div></div><div class="art-glow"></div></div>
+    <div class="welcome-bottom"><div><span class="eyebrow">GET STARTED</span><b>ابدأ مشروعك الأول</b><small>اختار AI Director أو تحكم يدوياً في المونتاج.</small></div><div class="welcome-features"><span>▣ تحرير الفيديو</span><span>♫ مسارات صوت</span><span>✦ AI Director</span></div></div>
+  </div>
+  <input type="file" id="openProjectFile" accept=".json,application/json" hidden>
+</section>
+<div class="app-shell" id="editorApp" style="display:none">
 <header class="topbar">
   <a class="brand" href="#" aria-label="YT Studio"><span class="brand-mark">YT</span><span>YT <b>STUDIO</b><small>VIDEO EDITOR</small></span></a>
   <div class="project-name"><span class="live-dot"></span><span id="projectTitle">مشروع بدون اسم</span><button id="renameProject" class="icon-btn" title="إعادة تسمية المشروع">✎</button></div>
@@ -55,4 +66,19 @@
 <div class="toast" id="toast"></div><div class="modal-backdrop" id="newProjectModal" hidden><div class="modal new-project-modal"><button class="modal-close" id="closeNewProject">×</button><span class="eyebrow">CREATE WORKSPACE</span><h2>مشروع جديد</h2><p class="modal-desc">اختار طريقة المونتاج. تقدر تغير وتكمل يدوياً بعد كده.</p><div class="mode-choice"><button class="mode-card chosen" data-mode="ai"><span class="mode-icon">✦</span><b>AI Director</b><small>اكتب وصفاً أو ارفع فيديو خاماً، والذكاء الاصطناعي يجهز خطة المونتاج.</small><em>SMART WORKFLOW</em></button><button class="mode-card" data-mode="manual"><span class="mode-icon">▣</span><b>Manual Editor</b><small>ابدأ بمساحة فارغة وتحكم بنفسك في كل خطوة.</small><em>FULL CONTROL</em></button></div><div id="aiProjectFields"><label>وصف الفيديو / البرومبت</label><textarea id="aiPrompt" rows="4" placeholder="مثال: اعمل فيديو سينمائي مدته 30 ثانية عن رحلة، بإيقاع سريع وعناوين عربية وموسيقى حماسية..."></textarea><label>فيديو خام (اختياري)</label><div class="ai-file-row"><button class="outline-btn" id="aiChooseFile">اختيار فيديو</button><span id="aiFileName">لم يتم اختيار فيديو</span></div><input id="aiRawFile" type="file" accept="video/*" hidden><label>عنوان المشروع</label><input id="newProjectName" value="مشروعي الجديد" maxlength="60"><details class="ai-connection"><summary>إعداد اتصال محرك الذكاء الاصطناعي</summary><p>عنوان Backend آمن خاص بك. لا تضع مفتاح API سرياً هنا.</p><input id="aiEndpoint" type="url" placeholder="https://your-secure-server.com/api/ai-director"><small>يجب أن يستقبل POST مع prompt وملف الفيديو الاختياري، ويرجع JSON بخطة المونتاج أو رابط الفيديو الناتج.</small></details><div id="aiProjectStatus" class="ai-status" hidden></div></div><button class="primary-btn full-btn" id="createProject">إنشاء مشروع AI ✦</button></div></div>
 <div class="modal-backdrop" id="exportModal" hidden><div class="modal"><button class="modal-close" id="closeExport">×</button><span class="eyebrow">RENDER SETTINGS</span><h2>تصدير الفيديو</h2><p class="modal-desc">سيتم تصدير المقطع المحدد حالياً. المعالجة تتم داخل متصفحك وقد تحتاج وقتاً حسب حجم الملف وإمكانيات جهازك.</p><label>صيغة التصدير</label><div class="select-like">MP4 · H.264 <span>✓</span></div><label>الجودة</label><select id="exportQuality"><option value="720">HD · 720p</option><option value="1080" selected>Full HD · 1080p</option><option value="original">الأصلية</option></select><div class="export-progress" id="exportProgress" hidden><div><span id="exportStatus">جارٍ تجهيز المحرك...</span><b id="exportPercent">0%</b></div><div class="progress-track"><i id="progressBar"></i></div></div><button class="primary-btn full-btn" id="startExport">بدء التصدير <span>↗</span></button><small class="modal-note">ملاحظة: أول تصدير قد يستغرق وقتاً إضافياً لتحميل محرك التصدير.</small></div></div>
 <script src="./app.js"></script><script src="./ai-director.js"></script>
+<script>
+(()=> {
+ const home=document.getElementById("welcomeScreen"),app=document.getElementById("editorApp");
+ const enter=()=>{home.hidden=true;app.style.display="flex";};
+ document.getElementById("welcomeNew").addEventListener("click",()=>{enter();document.getElementById("newProject").click();});
+ document.getElementById("welcomeOpen").addEventListener("click",()=>document.getElementById("openProjectFile").click());
+ document.getElementById("openProjectFile").addEventListener("change",async e=>{
+   const file=e.target.files[0];if(!file)return;
+   try{const data=JSON.parse(await file.text());if(!data||typeof data.name!=="string"||!Array.isArray(data.clips))throw new Error("ملف مشروع غير صالح");
+     enter();document.getElementById("projectTitle").textContent=data.name;toast("تم فتح بيانات المشروع. استورد ملفات الوسائط الأصلية لمتابعة التحرير؛ ملف المشروع لا يحتوي الفيديوهات نفسها.");
+   }catch(err){alert("تعذر فتح المشروع: "+err.message)}
+   e.target.value="";
+ });
+})();
+</script>
 </body></html>
