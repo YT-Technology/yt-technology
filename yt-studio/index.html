@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b12"><meta name="description" content="YT Studio — محرر فيديو احترافي يعمل في متصفحك.">
+<title>YT Studio — Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="YT Studio"><span class="brand-mark">YT</span><span>YT <b>STUDIO</b><small>VIDEO EDITOR</small></span></a>
+  <div class="project-name"><span class="live-dot"></span><span id="projectTitle">مشروع بدون اسم</span><button id="renameProject" class="icon-btn" title="إعادة تسمية المشروع">✎</button></div>
+  <div class="top-actions"><button class="ghost-btn" id="saveProject">حفظ المشروع</button><button class="primary-btn" id="exportTop">تصدير الفيديو <span>↗</span></button></div>
+</header>
+<main class="workspace">
+  <aside class="sidebar">
+    <div class="side-label">المشروع</div>
+    <button class="side-item active" data-panel="media"><span>▧</span> الوسائط</button>
+    <button class="side-item" data-panel="text"><span>T</span> النصوص</button>
+    <button class="side-item" data-panel="audio"><span>♫</span> الصوت</button>
+    <button class="side-item" data-panel="effects"><span>✧</span> التأثيرات</button>
+    <div class="side-bottom"><div class="storage-card"><span class="storage-icon">⌁</span><b>معالجة محلية</b><p>ملفاتك تظل على جهازك ولا يتم رفعها إلى خادم.</p><div class="storage-line"><i></i></div><small>مساحة المتصفح المتاحة تعتمد على جهازك</small></div><div class="version">YT STUDIO <span>V0.1</span></div></div>
+  </aside>
+  <section class="asset-panel" id="assetPanel">
+    <div class="panel-head"><div><span class="eyebrow">LIBRARY</span><h2 id="panelTitle">مكتبة الوسائط</h2></div><button class="square-btn" id="importBtn" title="استيراد ملفات">＋</button></div>
+    <div class="search-wrap"><span>⌕</span><input id="assetSearch" placeholder="ابحث في الملفات..."></div>
+    <div class="import-drop" id="dropZone"><div class="upload-icon">⇧</div><b>اسحب ملفاتك هنا</b><span>أو اضغط للاستيراد</span><small>فيديو · صوت · صور</small><button class="outline-btn" id="browseBtn">اختيار الملفات</button></div>
+    <div class="asset-toolbar"><b>ملفات المشروع</b><span id="assetCount">0 ملف</span></div>
+    <div class="asset-list" id="assetList"><div class="empty-state"><span>▧</span><b>المكتبة فارغة</b><p>استورد فيديو أو صورة أو ملف صوت للبدء.</p></div></div>
+  </section>
+  <section class="editor">
+    <div class="preview-top"><div><span class="eyebrow">PREVIEW MONITOR</span><b>معاينة المشروع</b></div><div class="preview-tools"><span class="resolution-tag" id="resolutionTag">1080P</span><button class="icon-btn" id="fitBtn" title="ملاءمة المعاينة">⛶</button></div></div>
+    <div class="preview-stage" id="previewStage"><div class="preview-grid"></div><video id="previewVideo" playsinline></video><img id="previewImage" alt="" hidden><div class="preview-placeholder" id="previewPlaceholder"><div class="play-emblem">▶</div><b>مساحة المعاينة</b><p>أضف مقطعاً إلى الـ Timeline لبدء التحرير</p></div><div class="preview-watermark">YT STUDIO <span>PREVIEW</span></div><div class="text-overlay" id="textOverlay"></div></div>
+    <div class="transport"><div class="time-readout"><b id="currentTime">00:00.00</b><span>/</span><span id="durationTime">00:00.00</span></div><div class="transport-buttons"><button class="icon-btn" id="backFrame" title="رجوع 5 ثوانٍ">↶</button><button class="play-btn" id="playBtn" title="تشغيل">▶</button><button class="icon-btn" id="forwardFrame" title="تقدم 5 ثوانٍ">↷</button></div><div class="transport-right"><button class="icon-btn" id="muteBtn" title="كتم الصوت">◖</button><button class="icon-btn" id="fullscreenBtn" title="ملء الشاشة">⛶</button></div></div>
+    <div class="timeline">
+      <div class="timeline-head"><div><span class="eyebrow">EDITING SEQUENCE</span><b>الخط الزمني</b></div><div class="timeline-actions"><button class="tool-btn" id="splitBtn" title="تقسيم عند مؤشر التشغيل">✂ تقسيم</button><button class="tool-btn" id="deleteBtn" title="حذف المقطع المحدد">⌫ حذف</button><button class="tool-btn" id="zoomOut">−</button><span id="zoomLabel">100%</span><button class="tool-btn" id="zoomIn">＋</button></div></div>
+      <div class="timeline-scroll" id="timelineScroll"><div class="timeline-inner" id="timelineInner">
+        <div class="ruler"><div class="track-name">المسارات</div><div class="ruler-marks" id="rulerMarks"></div></div>
+        <div class="track-row"><div class="track-name"><span class="track-symbol video-symbol">▣</span> فيديو</div><div class="track-lane" id="videoLane"><div class="lane-empty">اسحب فيديو إلى هنا أو اضغط عليه من المكتبة</div></div></div>
+        <div class="track-row"><div class="track-name"><span class="track-symbol audio-symbol">♫</span> صوت</div><div class="track-lane" id="audioLane"><div class="lane-empty">مسار الصوت</div></div></div>
+        <div class="track-row"><div class="track-name"><span class="track-symbol text-symbol">T</span> نصوص</div><div class="track-lane" id="textLane"><div class="lane-empty">مسار العناوين</div></div></div>
+        <div class="playhead" id="playhead"><div></div></div>
+      </div></div>
+      <div class="timeline-foot"><span>⌁ اسحب الملفات إلى المسارات</span><span id="timelineDuration">المدة 00:00</span></div>
+    </div>
+  </section>
+  <aside class="inspector">
+    <div class="panel-head"><div><span class="eyebrow">PROPERTIES</span><h2>الخصائص</h2></div><span class="inspector-dots">•••</span></div>
+    <div id="inspectorContent"><div class="inspector-empty"><div>⌗</div><b>لا يوجد عنصر محدد</b><p>اختر مقطعاً من الخط الزمني لتعديل خصائصه.</p></div></div>
+  </aside>
+</main>
+<input id="fileInput" type="file" accept="video/*,audio/*,image/*" multiple hidden>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="exportModal" hidden><div class="modal"><button class="modal-close" id="closeExport">×</button><span class="eyebrow">RENDER SETTINGS</span><h2>تصدير الفيديو</h2><p class="modal-desc">سيتم تصدير المقطع المحدد حالياً. المعالجة تتم داخل متصفحك وقد تحتاج وقتاً حسب حجم الملف وإمكانيات جهازك.</p><label>صيغة التصدير</label><div class="select-like">MP4 · H.264 <span>✓</span></div><label>الجودة</label><select id="exportQuality"><option value="720">HD · 720p</option><option value="1080" selected>Full HD · 1080p</option><option value="original">الأصلية</option></select><div class="export-progress" id="exportProgress" hidden><div><span id="exportStatus">جارٍ تجهيز المحرك...</span><b id="exportPercent">0%</b></div><div class="progress-track"><i id="progressBar"></i></div></div><button class="primary-btn full-btn" id="startExport">بدء التصدير <span>↗</span></button><small class="modal-note">ملاحظة: أول تصدير قد يستغرق وقتاً إضافياً لتحميل محرك التصدير.</small></div></div>
+<script src="./app.js"></script>
+</body></html>
