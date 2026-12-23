@@ -148,7 +148,7 @@
   .features li::before{content:""; flex:none; width:7px; height:7px; margin-top:9px; border-radius:50%;
     background:var(--neon); box-shadow:0 0 9px rgba(0,212,255,.8)}
   .card-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:8px}
-  .card-domain{font-family:"Sora",sans-serif; font-size:11.5px; color:var(--faint); direction:ltr; unicode-bidi:isolate}
+  .card-domain{font-family:"Sora",sans-serif; font-size:11.5px; color:var(--faint); direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; text-align:end; min-width:0}
   .pv-input{margin-top:auto; display:flex; align-items:center; gap:9px; padding:8px 8px 8px 14px;
     border-radius:999px; background:rgba(56,189,248,.07); border:1px solid var(--line);
     color:var(--faint); font-size:13px}
@@ -323,11 +323,11 @@
 
       <div class="grid">
         <!-- YC Assistant -->
-        <a class="card reveal" href="https://yt-technology.github.io/yc-assistant/" target="_blank" rel="noopener" aria-label="افتح موقع YC Assistant">
+        <a class="card reveal" href="https://yc-assistant.vercel.app" target="_blank" rel="noopener" aria-label="افتح موقع YC Assistant">
           <div class="preview" aria-hidden="true">
             <span class="live-badge"><i></i> مباشر الآن</span>
             <div class="pv-bar"><span class="pv-dot on"></span><span class="pv-dot"></span><span class="pv-dot"></span>
-              <span class="pv-url">yt-technology.github.io/yc-assistant</span></div>
+              <span class="pv-url">yc-assistant.vercel.app</span></div>
             <div class="bubble me">ازاي أطوّر شغلي النهاردة؟</div>
             <div class="bubble ai">خلينا نرتب أولوياتك خطوة بخطوة، ونبدأ بالأهم.</div>
             <div class="pv-input">اسأل YC أي حاجة…<b>↑</b></div>
@@ -340,16 +340,16 @@
               <li>مساحة عمل ذكية للمذاكرة والشغل والتخطيط</li>
               <li>واجهة سريعة ومريحة على الموبايل والكمبيوتر</li>
             </ul>
-            <div class="card-foot"><span class="open-link">افتح الموقع <span class="arrow">↖</span></span><span class="card-domain">yc-assistant</span></div>
+            <div class="card-foot"><span class="open-link">افتح الموقع <span class="arrow">↖</span></span><span class="card-domain">yc-assistant.vercel.app</span></div>
           </div>
         </a>
 
         <!-- YT Finance -->
-        <a class="card reveal" href="https://yt-technology.github.io/yt-finance/" target="_blank" rel="noopener" aria-label="افتح موقع YT Finance">
+        <a class="card reveal" href="https://yt-finance-vert.vercel.app" target="_blank" rel="noopener" aria-label="افتح موقع YT Finance">
           <div class="preview" aria-hidden="true">
             <span class="live-badge"><i></i> مباشر الآن</span>
             <div class="pv-bar"><span class="pv-dot on"></span><span class="pv-dot"></span><span class="pv-dot"></span>
-              <span class="pv-url">yt-technology.github.io/yt-finance</span></div>
+              <span class="pv-url">yt-finance-vert.vercel.app</span></div>
             <div>
               <div style="color:var(--faint);font-size:13px;font-weight:700">الرصيد الحالي</div>
               <div class="pv-balance">4,750 <small>جنيه</small></div>
@@ -366,16 +366,16 @@
               <li>تحليلات ذكية وتوزيع مصروفات وهدف ادخار</li>
               <li>رسم حركة الأموال لآخر 6 شهور</li>
             </ul>
-            <div class="card-foot"><span class="open-link">افتح الموقع <span class="arrow">↖</span></span><span class="card-domain">yt-finance</span></div>
+            <div class="card-foot"><span class="open-link">افتح الموقع <span class="arrow">↖</span></span><span class="card-domain">yt-finance-vert.vercel.app</span></div>
           </div>
         </a>
 
         <!-- YC Calculator -->
-        <a class="card reveal" href="https://yt-technology.github.io/-yc-calculator/" target="_blank" rel="noopener" aria-label="افتح موقع YC Calculator">
+        <a class="card reveal" href="https://yc-calculator.vercel.app" target="_blank" rel="noopener" aria-label="افتح موقع YC Calculator">
           <div class="preview" aria-hidden="true">
             <span class="live-badge"><i></i> مباشر الآن</span>
             <div class="pv-bar"><span class="pv-dot on"></span><span class="pv-dot"></span><span class="pv-dot"></span>
-              <span class="pv-url">yt-technology.github.io/-yc-calculator</span></div>
+              <span class="pv-url">yc-calculator.vercel.app</span></div>
             <div class="calc-display"><div class="expr">128 × 46 + 12</div><div class="res">5,900</div></div>
             <div class="calc-keys">
               <i class="op">C</i><i class="op">÷</i><i class="op">×</i><i class="op">⌫</i>
@@ -392,7 +392,7 @@
               <li>معاينة حية للنتيجة أثناء الكتابة</li>
               <li>سجل عمليات وأزرار ذاكرة ودعم لوحة المفاتيح</li>
             </ul>
-            <div class="card-foot"><span class="open-link">افتح الموقع <span class="arrow">↖</span></span><span class="card-domain">yc-calculator</span></div>
+            <div class="card-foot"><span class="open-link">افتح الموقع <span class="arrow">↖</span></span><span class="card-domain">yc-calculator.vercel.app</span></div>
           </div>
         </a>
       </div>
@@ -461,9 +461,9 @@
   <div class="wrap foot">
     <span><img class="foot-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IllUIFRlY2hub2xvZ3kiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0aWxlIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjAiIHkxPSIwIiB4Mj0iNTEyIiB5Mj0iNTEyIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGExYTM4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMDUwYTE4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyMDQwYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibmVvbiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSI5MCIgeTE9IjExMCIgeDI9IjQzMCIgeTI9IjQ0MCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVlZTdmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzAwZDRmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyNTYzZWIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImVkZ2UiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMCIgeTE9IjAiIHgyPSI1MTIiIHkyPSI1MTIiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGQ0ZmYiIHN0b3Atb3BhY2l0eT0iLjk1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyNTYzZWIiIHN0b3Atb3BhY2l0eT0iLjM1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwZDRmZiIgc3RvcC1vcGFjaXR5PSIuOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii00MCUiIHk9Ii00MCUiIHdpZHRoPSIxODAlIiBoZWlnaHQ9IjE4MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxMCIgcmVzdWx0PSJiIi8+CiAgICAgIDxmZU1lcmdlPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iYiIvPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPgogICAgICA8L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CgogIDwhLS0gdGlsZSAtLT4KICA8cmVjdCB4PSIxNCIgeT0iMTQiIHdpZHRoPSI0ODQiIGhlaWdodD0iNDg0IiByeD0iMTE4IiBmaWxsPSJ1cmwoI3RpbGUpIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjE0IiB3aWR0aD0iNDg0IiBoZWlnaHQ9IjQ4NCIgcng9IjExOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2VkZ2UpIiBzdHJva2Utd2lkdGg9IjciLz4KICA8cmVjdCB4PSIzOCIgeT0iMzgiIHdpZHRoPSI0MzYiIGhlaWdodD0iNDM2IiByeD0iOTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLW9wYWNpdHk9Ii4xNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CgogIDwhLS0gY2lyY3VpdCB0cmFjZXMgLS0+CiAgPGcgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utb3BhY2l0eT0iLjM1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+CiAgICA8cGF0aCBkPSJNNzAgNDQyIEgxNTAgTDE4MiA0MTAiLz4KICAgIDxwYXRoIGQ9Ik00NDIgNzAgSDM2MiBMMzMwIDEwMiIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSI3MCIgY3k9IjQ0MiIgcj0iOSIgZmlsbD0iIzAwZDRmZiIvPgogIDxjaXJjbGUgY3g9IjQ0MiIgY3k9IjcwIiByPSI5IiBmaWxsPSIjMDBkNGZmIi8+CgogIDwhLS0gWVQgbW9ub2dyYW0gLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI25lb24pIiBzdHJva2Utd2lkdGg9IjQ2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbHRlcj0idXJsKCNnbG93KSI+CiAgICA8IS0tIFkgLS0+CiAgICA8cGF0aCBkPSJNMTE4IDE0MCBMMjAyIDI0NCBMMjg2IDE0MCIvPgogICAgPHBhdGggZD0iTTIwMiAyNDQgVjM2OCIvPgogICAgPCEtLSBUIC0tPgogICAgPHBhdGggZD0iTTMwNCAxNDAgSDQxNCIvPgogICAgPHBhdGggZD0iTTM1OSAxNDAgVjM2OCIvPgogIDwvZz4KCiAgPCEtLSBzaWduYWwgdW5kZXJsaW5lIC0tPgogIDxwYXRoIGQ9Ik0xMjggNDI0IEgzMzAiIHN0cm9rZT0idXJsKCNuZW9uKSIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzcyIiBjeT0iNDI0IiByPSIxMiIgZmlsbD0iIzVlZTdmZiIvPgogIDxjaXJjbGUgY3g9IjQxMCIgY3k9IjQyNCIgcj0iOCIgZmlsbD0iIzI1NjNlYiIvPgo8L3N2Zz4K" alt="" width="34" height="34" /><span class="en" style="font-weight:800;color:var(--muted)">YT Technology</span> © 2026 — بنبني، مش بنستخدم بس.</span>
     <span>
-      <a href="https://yt-technology.github.io/yc-assistant/" target="_blank" rel="noopener" class="en">YC Assistant</a> ·
-      <a href="https://yt-technology.github.io/yt-finance/" target="_blank" rel="noopener" class="en">YT Finance</a> ·
-      <a href="https://yt-technology.github.io/-yc-calculator/" target="_blank" rel="noopener" class="en">YC Calculator</a>
+      <a href="https://yc-assistant.vercel.app" target="_blank" rel="noopener" class="en">YC Assistant</a> ·
+      <a href="https://yt-finance-vert.vercel.app" target="_blank" rel="noopener" class="en">YT Finance</a> ·
+      <a href="https://yc-calculator.vercel.app" target="_blank" rel="noopener" class="en">YC Calculator</a>
     </span>
   </div>
 </footer>
