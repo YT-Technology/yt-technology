@@ -14,7 +14,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=Sora:wght@500..800&display=swap" rel="stylesheet" />
-<script>document.documentElement.classList.add("js")</script>
+<script>
+  // اللغة الافتراضية حسب لغة الجهاز، و ?lang=ar أو ?lang=en بتتغلب عليها
+  (function(){
+    var lang = null;
+    try {
+      var q = new URLSearchParams(window.location.search).get("lang");
+      if (q === "ar" || q === "en") lang = q;
+    } catch (e) {}
+    if (!lang) {
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ar"];
+      lang = /^ar\b/i.test(langs[0] || "") ? "ar" : "en";
+    }
+    window.__ytLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.classList.add("js");
+  })();
+</script>
 <style>
   :root{
     --bg:#02040a; --bg2:#050a18; --panel:#070d1f; --panel2:#0a1329;
@@ -150,7 +167,7 @@
     background:var(--neon); box-shadow:0 0 9px rgba(0,212,255,.8)}
   .card-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:8px}
   .card-domain{font-family:"Sora",sans-serif; font-size:11.5px; color:var(--faint); direction:ltr; unicode-bidi:isolate; overflow-wrap:anywhere; text-align:end; min-width:0}
-  .pv-input{margin-top:auto; display:flex; align-items:center; gap:9px; padding:8px 8px 8px 14px;
+  .pv-input{margin-top:auto; display:flex; align-items:center; gap:9px; padding-block:8px; padding-inline:14px 8px;
     border-radius:999px; background:rgba(56,189,248,.07); border:1px solid var(--line);
     color:var(--faint); font-size:13px}
   .pv-input b{margin-inline-start:auto; flex:none; width:30px; height:30px; border-radius:50%;
@@ -349,6 +366,38 @@
     html{scroll-behavior:auto}
     .reveal{opacity:1; transform:none}
   }
+
+  /* language toggle */
+  .lang-toggle{display:inline-flex; align-items:center; gap:7px; padding:8px 15px; border-radius:999px;
+    border:1px solid var(--line-strong); background:rgba(0,212,255,.06); color:var(--text);
+    font-weight:800; font-size:14.5px; line-height:1.3; transition:background .18s, border-color .18s}
+  .lang-toggle:hover{background:rgba(56,189,248,.14); border-color:var(--neon)}
+  .lang-toggle svg{width:17px; height:17px; color:var(--neon); flex:none}
+  .lang-toggle:focus-visible{outline:2px solid var(--neon); outline-offset:2px}
+
+  /* English (LTR) typography + direction flips */
+  html[dir="ltr"] body{font-family:"Sora","Cairo",system-ui,sans-serif; line-height:1.65}
+  html[dir="ltr"] h1{line-height:1.18}
+  html[dir="ltr"] .sec-head h2, html[dir="ltr"] .cta h2{line-height:1.28}
+  html[dir="ltr"] .segment h3{line-height:1.38}
+  html[dir="ltr"] .brand small{font-family:"Sora",sans-serif}
+  html[dir="ltr"] .bubble.ai, html[dir="ltr"] .typing{border-bottom-right-radius:15px; border-bottom-left-radius:5px}
+  html[dir="ltr"] .bubble.me{border-bottom-left-radius:15px; border-bottom-right-radius:5px}
+  html[dir="ltr"] .msg-preview{border-bottom-left-radius:16px; border-bottom-right-radius:5px}
+  html[dir="ltr"] .card:hover .open-link .arrow{transform:translate(4px,-2px)}
+  html[dir="ltr"] .pv-balance small{font-family:"Sora",sans-serif}
+
+  @media(max-width:640px){
+    .wrap{padding:0 16px}
+    .nav{gap:8px}
+    .brand{gap:9px}
+    .brand-mark{width:40px; height:40px; border-radius:12px}
+    .brand .name{font-size:14px}
+    .nav-links{gap:5px}
+    .nav-links a.nav-order{padding:9px 14px; font-size:14.5px}
+    .lang-toggle{padding:7px 11px; font-size:14px}
+    .lang-toggle svg{display:none}
+  }
 </style>
 </head>
 <body>
@@ -419,7 +468,11 @@
       <a href="#projects">المشاريع</a>
       <a href="#services">الخدمات</a>
       <a href="#faq">الأسئلة</a>
-      <a href="#order" class="nav-order">اطلب مشروعك</a>
+      <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to English">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
+        <span id="lang-toggle-label">EN</span>
+      </button>
+      <a href="#order" class="nav-order" data-i18n-en="Order now">اطلب مشروعك</a>
     </nav>
   </div>
 </header>
@@ -752,6 +805,236 @@
   // رقم واتساب YT Technology بصيغة دولية من غير + أو مسافات (مثال: 2010xxxxxxxx)
   var WHATSAPP_NUMBER = "201034968272";
   var WHATSAPP_MESSAGE = "أهلاً YT Technology، أنا مهتم أعمل مشروع معاكم.";
+  var currentLang = window.__ytLang === "en" ? "en" : "ar";
+
+  // ترجمة إنجليزية لكل نصوص الصفحة (المفتاح هو النص العربي الأصلي)
+  var EN = {
+    "مواقع • ذكاء اصطناعي • أدوات رقمية": "Websites • AI • Digital tools",
+    "المشاريع": "Projects",
+    "الخدمات": "Services",
+    "الأسئلة": "FAQ",
+    "اطلب مشروعك": "Order your project",
+    "متاحين لمشاريع جديدة": "Available for new projects",
+    "موقعك اللي": "A website that",
+    "يجيب لك عملاء": "brings you customers",
+    "مش بس شكل حلو": "not just a pretty design",
+    "بنعمل للكافيهات والمحلات وأصحاب الأعمال مواقع ومنيوهات QR وشعارات احترافية، بزر واتساب مباشر يخلي العميل يكلمك في ثانية — وشغلنا الحي تحت تقدر تجربه بنفسك قبل ما تكلمنا.": "We build professional websites, QR menus, and logos for cafés, shops, and business owners, with a direct WhatsApp button so customers can reach you in a second — and our live work below is yours to try before you ever message us.",
+    "شوف الشغل الحي": "See our live work",
+    "مواقع أعمال": "Business websites",
+    "تصميم شعارات": "Logo design",
+    "منيو QR": "QR menu",
+    "مساعدات ذكاء اصطناعي": "AI assistants",
+    "منتجات حية تقدر تفتحها وتجربها دلوقتي": "live products you can open and try right now",
+    "أداة رقمية بنيناها في YC Tools": "digital tools we built into YC Tools",
+    "عربي RTL": "AR + EN",
+    "تصميم معمول للعميل العربي من الأساس": "Bilingual Arabic and English, designed properly for both directions",
+    "واتساب": "WhatsApp",
+    "طلب وتواصل مباشر من غير وسطاء": "Order and chat directly, no middlemen",
+    "مشاريع": "Real",
+    "حقيقية": "projects",
+    "تقدر تجربها دلوقتي": "you can try right now",
+    "دوس على أي بطاقة وهتفتح الموقع نفسه. كل مشروع من دول اتبنى واتنشر وبيشتغل فعليًا.": "Tap any card to open the actual website. Every project here is built, published, and live.",
+    "مباشر الآن": "Live now",
+    "الرصيد الحالي": "Current balance",
+    "جنيه": "EGP",
+    "مؤشر الصحة المالية": "Financial health score",
+    "توقع آخر الشهر": "End-of-month forecast",
+    "إدارة أموال": "Money management",
+    "تطبيق عربي كامل لإدارة الدخل والمصروفات، اتطوّر بتقرير شهري وتوقع لآخر الشهر ومؤشر صحة مالية يلخص وضعك في رقم واحد.": "A complete Arabic app for tracking income and expenses, with a monthly report, an end-of-month forecast, and a financial health score that sums up your situation in one number.",
+    "تقرير شهري وتوقع ومؤشر صحة مالية": "Monthly report, forecast, and financial health score",
+    "4 أدوات مالية سريعة ورسم لحركة السنة كلها": "4 quick finance tools and a chart of the whole year",
+    "ميزانية وهدف ادخار وتكرار المعاملات بضغطة": "Budgets, a savings goal, and one-tap recurring transactions",
+    "افتح الموقع": "Open website",
+    "↖": "↗",
+    "أدوات": "Tools",
+    "آلة حاسبة احترافية بوضع علمي كامل ووضع أدوات جديد: خصم وضريبة وBMI وحساب العمر وتقسيم الفاتورة، ومحوّل وحدات بـ8 فئات.": "A professional calculator with a full scientific mode and a new tools mode: discount, tax, BMI, age, and bill splitting, plus a unit converter with 8 categories.",
+    "وضع أدوات: خصم، ضريبة، BMI، عمر، معادلة تربيعية، تقسيم فاتورة": "Tools mode: discount, tax, BMI, age, quadratic equations, bill splitting",
+    "محوّل وحدات بـ8 فئات ووضع علمي كامل": "Unit converter with 8 categories and a full scientific mode",
+    "معاينة حية للنتيجة وسجل عمليات وأزرار ذاكرة": "Live result preview, calculation history, and memory buttons",
+    "ابحث عن أداة…": "Search for a tool…",
+    "أدوات مجمعة": "Tool collection",
+    "صندوق أدواتك الرقمي: بقى 40 أداة في مكان واحد، منها مولّد QR Code وفواتير ورابط واتساب وأدوات ألوان وتدرجات.": "Your digital toolbox: now 40 tools in one place, including a QR code generator, invoices, a WhatsApp link builder, and color and gradient tools.",
+    "40 أداة في صفحة واحدة مع بحث سريع": "40 tools on one page with fast search",
+    "QR Code وفواتير ورابط واتساب وألوان وتدرجات": "QR codes, invoices, WhatsApp links, colors, and gradients",
+    "العربي هو الافتراضي بخط Cairo، وخفيفة على الموبايل والكمبيوتر": "Arabic by default in the Cairo font, light on phone and desktop",
+    "إنت مين في دول؟": "Which one are you?",
+    "هنجهز لك اللي يناسبك": "We will build what fits you",
+    "مش بنبيع قالب جاهز لكل الناس. بنبني على حسب نشاطك وعميلك بيتصرف إزاي.": "We do not sell one template to everyone. We build around your business and how your customers actually behave.",
+    "كافيه أو مطعم": "Café or restaurant",
+    "منيو QR العميل يفتحه من على الترابيزة": "A QR menu customers open right from the table",
+    "بدل المنيو الورقي اللي بيتلف ويتطبع كل ما الأسعار تتغير، العميل يمسح الكود ويشوف المنيو بصور وأسعار محدثة على موبايله.": "Instead of a paper menu that wears out and needs reprinting whenever prices change, customers scan the code and see your menu with photos and up-to-date prices on their phone.",
+    "النتيجة: تحديث الأسعار في أي وقت من غير طباعة، وشكل يليق بمكانك.": "The result: update prices anytime with no reprinting, in a design that fits your place.",
+    "اطلب منيو QR ←": "Order a QR menu →",
+    "محل أو براند": "Shop or brand",
+    "موقع يعرض منتجاتك ويحوّل الزائر لمحادثة": "A website that showcases your products and turns visitors into conversations",
+    "صفحة احترافية فيها منتجاتك وصورك ومكانك، وزر واتساب واضح في كل مكان عشان سؤال العميل يوصلك بدل ما يروح لمنافس.": "A professional page with your products, photos, and location, plus a clear WhatsApp button everywhere so customer questions reach you instead of a competitor.",
+    "النتيجة: حضور يبني ثقة، وطلبات توصلك على واتساب مباشرة.": "The result: a presence that builds trust, and orders that land directly on your WhatsApp.",
+    "اطلب موقع لنشاطك ←": "Order a website for your business →",
+    "مقدم خدمة أو مشروع جديد": "Service provider or new project",
+    "صفحة هبوط وشعار يعرّفوا الناس بيك بسرعة": "A landing page and logo that introduce you fast",
+    "لو لسه بتبدأ أو بتسوّق لخدمة معينة، بنعمل لك شعار بسيط مميز وصفحة واحدة مركزة بتشرح عرضك وتدفع الزائر يكلّمك.": "If you are just starting out or promoting a specific service, we create a simple, distinctive logo and one focused page that explains your offer and nudges visitors to message you.",
+    "النتيجة: انطباع احترافي من أول مرة، ورابط واحد تبعته لأي عميل.": "The result: a professional first impression, and one link you can send to any client.",
+    "ابدأ صفحتك ←": "Start your page →",
+    "خدماتنا": "Our services",
+    "لأصحاب الأعمال": "for business owners",
+    "لو عندك بيزنس وعايز حضور رقمي محترم، دي الحاجات اللي بنعملها لك من الصفر لحد النشر.": "If you run a business and want a professional online presence, this is what we build for you, from scratch to launch.",
+    "مواقع أعمال و Landing Pages": "Business websites & landing pages",
+    "موقع يعرض خدماتك ويحوّل الزائر لعميل، سريع ومتجاوب مع الموبايل وبهوية بصرية تليق ببراندك.": "A website that presents your services and turns visitors into customers — fast, mobile-friendly, with a visual identity that fits your brand.",
+    "زر واتساب مباشر وربط بسوشيال ميديا بتاعتك": "Direct WhatsApp button linked to your social media",
+    "سرعة تحميل عالية على الموبايل": "Fast loading on mobile",
+    "رابط جاهز للمشاركة بعد النشر": "A shareable link ready after launch",
+    "اطلب الخدمة دي ←": "Order this service →",
+    "منيو QR للمطاعم والكافيهات": "QR menus for restaurants & cafés",
+    "منيو رقمي أنيق العميل يفتحه بمسح كود من على الترابيزة، سهل التحديث من غير طباعة كل مرة.": "An elegant digital menu customers open by scanning a code on the table — easy to update, no reprinting.",
+    "أقسام وأصناف وأسعار بصور واضحة": "Categories, items, and prices with clear photos",
+    "كود QR جاهز للطباعة على الترابيزات": "A QR code ready to print for your tables",
+    "تعديل الأسعار والأصناف من غير إعادة طباعة": "Edit prices and items without reprinting",
+    "تصميم شعارات وهوية": "Logo & brand identity design",
+    "شعار بسيط ومميز يعبّر عن نشاطك ويشتغل حلو على السوشيال والمطبوعات والموقع.": "A simple, distinctive logo that expresses your business and works beautifully on social media, print, and your website.",
+    "نسخ مناسبة للسوشيال والموقع والمطبوعات": "Versions sized for social media, websites, and print",
+    "ألوان وخطوط ثابتة لهويتك": "Consistent colors and fonts for your identity",
+    "شكل واضح حتى في الأحجام الصغيرة": "Clear and recognizable even at small sizes",
+    "أدوات ومساعدات ذكاء اصطناعي": "AI tools & assistants",
+    "واجهات محادثة وأدوات ذكية مخصصة لشغلك، بنفس جودة الأدوات اللي بنيناها ونشرناها فوق.": "Chat interfaces and smart tools tailored to your work, with the same quality as the tools we built and published above.",
+    "أدوات حسابية وتنظيمية على مقاس شغلك": "Calculation and organization tools made for your workflow",
+    "واجهات محادثة عربية سهلة الاستخدام": "Easy-to-use chat interfaces in Arabic and English",
+    "تجربة سريعة على الموبايل والكمبيوتر": "A fast experience on phone and desktop",
+    "إزاي": "How",
+    "بنشتغل؟": "we work",
+    "كلمنا واتساب أو املأ نموذج الطلب": "Message us on WhatsApp or fill in the order form",
+    "قولنا فكرتك أو نشاطك، وهنرد عليك بالتصور والمدة والتكلفة بوضوح قبل أي التزام.": "Tell us your idea or business, and we will reply with the concept, timeline, and cost — clearly, before any commitment.",
+    "بنصمم ونبني": "We design and build",
+    "بنجهز التصميم والمحتوى، وبنبعت لك نسخة تجربها وتقولنا ملاحظاتك.": "We prepare the design and content, then send you a version to try and give feedback on.",
+    "النشر والتسليم": "Launch and delivery",
+    "بننشر موقعك على رابط جاهز للمشاركة، وبيبقى عندك حضور رقمي محترم.": "We publish your website on a shareable link, and you have a professional online presence.",
+    "في دقيقة": "in a minute",
+    "املأ الخانات دي وهنجهز لك رسالة واتساب جاهزة بكل التفاصيل — دوس إرسال وهتوصلنا على طول.": "Fill in these fields and we will prepare a ready-to-send WhatsApp message with all the details — hit send and it reaches us instantly.",
+    "محتاج إيه؟": "What do you need?",
+    "موقع أعمال": "Business website",
+    "صفحة هبوط": "Landing page",
+    "شعار وهوية": "Logo & identity",
+    "أداة ذكية": "Smart tool",
+    "مش متأكد": "Not sure",
+    "اسمك أو اسم النشاط": "Your name or business name",
+    "مثال: كافيه النيل": "e.g. Nile Café",
+    "نوع النشاط": "Business type",
+    "كافيه / مطعم": "Café / restaurant",
+    "محل / براند منتجات": "Shop / product brand",
+    "مقدم خدمة": "Service provider",
+    "مشروع جديد لسه بيبدأ": "New project just starting",
+    "حاجة تانية": "Something else",
+    "عايز تبدأ إمتى؟": "When do you want to start?",
+    "في أقرب وقت": "As soon as possible",
+    "خلال أسبوعين": "Within two weeks",
+    "لسه بجمع معلومات وبقارن": "Still gathering info and comparing",
+    "تفاصيل إضافية (اختياري)": "Extra details (optional)",
+    "قولنا أي حاجة تساعدنا: عندك شعار؟ صور جاهزة؟ مثال عاجبك؟": "Tell us anything that helps: Do you have a logo? Photos ready? An example you like?",
+    "رسالتك الجاهزة": "Your ready message",
+    "دي الرسالة اللي هتوصلنا على واتساب. راجعها ودوس إرسال.": "This is the message we will receive on WhatsApp. Review it and hit send.",
+    "ابعت الطلب": "Send order",
+    "أسئلة": "Questions",
+    "بتتسأل كتير": "we get a lot",
+    "لو سؤالك مش هنا، كلمنا واتساب وهنرد عليك مباشرة.": "If your question is not here, message us on WhatsApp and we will reply directly.",
+    "أنا مش تقني خالص، هعرف أتعامل مع الموقع؟": "I am not technical at all — will I be able to use the website?",
+    "أيوه. إحنا بنبني وبننشر ونسلمك رابط جاهز للمشاركة، وبنشرح لك ببساطة إزاي تستخدمه وتبعته لعملائك. ولو احتجت تعديل بعد التسليم، كلمنا واتساب.": "Yes. We build, publish, and hand you a shareable link, and explain simply how to use it and send it to your customers. If you need a change after delivery, message us on WhatsApp.",
+    "التكلفة والمدة بيتحددوا إزاي؟": "How are cost and timeline decided?",
+    "حسب نوع المشروع وحجمه. قبل ما نبدأ بنقولك التكلفة والمدة المتوقعة بوضوح، وبتوافق عليها الأول — مفيش تكاليف مفاجئة في النص.": "Based on the project type and size. Before we start, we tell you the expected cost and timeline clearly, and you approve them first — no surprise costs along the way.",
+    "الدفع بيكون إزاي؟": "How does payment work?",
+    "متاح الدفع عبر فودافون كاش، وبنتفق على تفاصيل الدفع قبل بداية الشغل بما يناسب الطرفين.": "Payment is available via Vodafone Cash, and we agree on the payment details before work begins, in a way that suits both sides.",
+    "عندي صفحة فيسبوك أو إنستجرام، ليه أحتاج موقع؟": "I have a Facebook or Instagram page — why do I need a website?",
+    "السوشيال ممتازة للانتشار، بس الموقع هو مكانك الثابت اللي العميل يلاقي فيه كل حاجة منظمة: خدماتك وأسعارك ومكانك وزر يكلمك منه فورًا، من غير ما يدور في بوستات قديمة. والموقع بيتربط بصفحاتك وبيقويها.": "Social media is great for reach, but your website is your fixed home where customers find everything organized: your services, prices, and location, plus a button to message you instantly — no digging through old posts. And it links to your pages and strengthens them.",
+    "هشوف الشغل قبل ما يتنشر؟": "Will I see the work before it is published?",
+    "أكيد. بنبعت لك نسخة تجريبية تراجعها وتقولنا ملاحظاتك، وبعد اعتمادك بننشر النسخة النهائية على رابط جاهز.": "Of course. We send you a preview version to review and comment on, and after your approval we publish the final version on a ready link.",
+    "لو عايز أغير الأسعار أو أضيف منتجات بعدين؟": "What if I want to change prices or add products later?",
+    "ده طبيعي ومتوقع، خصوصًا في منيوهات QR. كلمنا بالتعديلات وهنحدثها لك، وبنتفق من الأول على طريقة التحديثات بعد التسليم.": "That is normal and expected, especially with QR menus. Send us the changes and we will update them for you; we agree upfront on how post-delivery updates work.",
+    "عندك فكرة مشروع؟": "Have a project idea?",
+    "خلينا نبنيها مع بعض": "Let us build it together",
+    "قولنا محتاج إيه — موقع، منيو QR، شعار، أو أداة ذكية — من نموذج الطلب، أو كلمنا من زرار الواتساب اللي تحت.": "Tell us what you need — a website, QR menu, logo, or smart tool — through the order form, or message us with the WhatsApp button below.",
+    "© 2026 — بنبني، مش بنستخدم بس.": "© 2026 — We build, we do not just use.",
+    "شعار YT Technology": "YT Technology logo",
+    "التنقل": "Navigation",
+    "افتح موقع YT Finance": "Open the YT Finance website",
+    "افتح موقع YC Calculator": "Open the YC Calculator website",
+    "افتح موقع YC Tools": "Open the YC Tools website",
+    "تواصل واتساب": "Contact us on WhatsApp"
+  };
+  var META = {
+    ar: {
+      title: "YT Technology — أعمالنا",
+      desc: "YT Technology — بنعمل للكافيهات والمحلات وأصحاب الأعمال مواقع ومنيوهات QR وشعارات تجيب عملاء، بزر واتساب مباشر. شوف شغلنا الحي واطلب مشروعك.",
+      ogTitle: "YT Technology — موقعك اللي يجيب لك عملاء",
+      ogDesc: "مواقع أعمال، منيوهات QR للكافيهات والمطاعم، شعارات وهوية، وأدوات ذكية. شوف المشاريع الحية واطلب مشروعك واتساب."
+    },
+    en: {
+      title: "YT Technology — Our Work",
+      desc: "YT Technology — websites, QR menus, and logos for cafés, shops, and business owners that bring in customers, with a direct WhatsApp button. See our live work and order your project.",
+      ogTitle: "YT Technology — A website that brings you customers",
+      ogDesc: "Business websites, QR menus for cafés and restaurants, logos and identity, and smart tools. See the live projects and order yours on WhatsApp."
+    }
+  };
+
+  // اجمع النصوص الأصلية مرة واحدة عشان التبديل رايح جاي يفضل سليم
+  var textNodes = [], attrNodes = [], overrideNodes = [];
+  (function collect(){
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        var p = node.parentElement;
+        if (!p || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (p.closest("script, style, #msg-preview, #toast, [data-i18n-en]")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = walker.nextNode())) textNodes.push({ node: n, ar: n.nodeValue });
+    document.querySelectorAll("[placeholder], [aria-label]").forEach(function(el){
+      ["placeholder", "aria-label"].forEach(function(attr){
+        var v = el.getAttribute(attr);
+        if (v && EN[v]) attrNodes.push({ el: el, attr: attr, ar: v });
+      });
+    });
+    document.querySelectorAll("[data-i18n-en]").forEach(function(el){
+      overrideNodes.push({ el: el, ar: el.textContent, en: el.getAttribute("data-i18n-en") });
+    });
+  })();
+
+  function applyLanguage(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    textNodes.forEach(function(item){
+      if (lang === "ar") { item.node.nodeValue = item.ar; return; }
+      var trimmed = item.ar.trim();
+      if (!EN[trimmed]) return;
+      var lead = item.ar.match(/^\s*/)[0], tail = item.ar.match(/\s*$/)[0];
+      item.node.nodeValue = lead + EN[trimmed] + tail;
+    });
+    attrNodes.forEach(function(item){
+      item.el.setAttribute(item.attr, lang === "ar" ? item.ar : EN[item.ar]);
+    });
+    overrideNodes.forEach(function(item){
+      item.el.textContent = lang === "ar" ? item.ar : item.en;
+    });
+    document.title = META[lang].title;
+    var setMeta = function(sel, val){ var m = document.querySelector(sel); if (m) m.setAttribute("content", val); };
+    setMeta('meta[name="description"]', META[lang].desc);
+    setMeta('meta[property="og:title"]', META[lang].ogTitle);
+    setMeta('meta[property="og:description"]', META[lang].ogDesc);
+    WHATSAPP_MESSAGE = lang === "ar"
+      ? "أهلاً YT Technology، أنا مهتم أعمل مشروع معاكم."
+      : "Hi YT Technology, I am interested in starting a project with you.";
+    var toggle = document.getElementById("lang-toggle");
+    document.getElementById("lang-toggle-label").textContent = lang === "ar" ? "EN" : "عربي";
+    toggle.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل للعربية");
+    if (typeof refreshPreview === "function") refreshPreview();
+  }
+
+  document.getElementById("lang-toggle").addEventListener("click", function(){
+    var next = currentLang === "ar" ? "en" : "ar";
+    applyLanguage(next);
+    try {
+      window.history.replaceState(null, "", window.location.pathname + "?lang=" + next + window.location.hash);
+    } catch (e) {}
+  });
 
   var toast = document.getElementById("toast");
   var toastTimer = null;
@@ -783,7 +1066,9 @@
     if (WHATSAPP_NUMBER) {
       openExternal("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message));
     } else {
-      showToast("رقم الواتساب هيتضاف هنا قريبًا — جرّب مشاريعنا من البطاقات فوق");
+      showToast(currentLang === "ar"
+        ? "رقم الواتساب هيتضاف هنا قريبًا — جرّب مشاريعنا من البطاقات فوق"
+        : "Our WhatsApp number is coming soon — try our projects from the cards above");
     }
   }
 
@@ -807,19 +1092,39 @@
   // نموذج طلب المشروع: يبني رسالة واتساب جاهزة من اختيارات العميل
   var orderForm = document.getElementById("order-form");
   var msgPreview = document.getElementById("msg-preview");
+  var SVC_EN = {
+    "موقع أعمال": "Business website",
+    "منيو QR": "QR menu",
+    "صفحة هبوط": "Landing page",
+    "شعار وهوية": "Logo & identity",
+    "أداة / مساعد ذكاء اصطناعي": "Smart tool / AI assistant",
+    "مش متأكد، محتاج ترشيح": "Not sure — I need a recommendation"
+  };
   function buildOrderMessage(){
     var svc = orderForm.querySelector('input[name="svc"]:checked');
+    var svcVal = svc ? svc.value : "موقع أعمال";
     var name = document.getElementById("f-name").value.trim();
     var type = document.getElementById("f-type").value;
     var when = document.getElementById("f-when").value;
     var details = document.getElementById("f-details").value.trim();
-    var lines = ["أهلاً YT Technology، عايز أطلب مشروع."];
-    lines.push("الخدمة: " + (svc ? svc.value : "موقع أعمال"));
-    if (name) lines.push("الاسم / النشاط: " + name);
-    lines.push("نوع النشاط: " + type);
-    lines.push("عايز أبدأ: " + when);
-    if (details) lines.push("تفاصيل: " + details);
-    lines.push("ممكن التفاصيل والتكلفة والمدة؟");
+    var lines;
+    if (currentLang === "en") {
+      lines = ["Hi YT Technology, I would like to order a project."];
+      lines.push("Service: " + (SVC_EN[svcVal] || svcVal));
+      if (name) lines.push("Name / business: " + name);
+      lines.push("Business type: " + type);
+      lines.push("I would like to start: " + when);
+      if (details) lines.push("Details: " + details);
+      lines.push("Could you share the details, cost, and timeline?");
+    } else {
+      lines = ["أهلاً YT Technology، عايز أطلب مشروع."];
+      lines.push("الخدمة: " + svcVal);
+      if (name) lines.push("الاسم / النشاط: " + name);
+      lines.push("نوع النشاط: " + type);
+      lines.push("عايز أبدأ: " + when);
+      if (details) lines.push("تفاصيل: " + details);
+      lines.push("ممكن التفاصيل والتكلفة والمدة؟");
+    }
     return lines.join("\n");
   }
   function refreshPreview(){ msgPreview.textContent = buildOrderMessage(); }
@@ -830,6 +1135,9 @@
   document.getElementById("order-send").addEventListener("click", function(){
     openWhatsApp(buildOrderMessage());
   });
+
+  // طبّق لغة الجهاز (أو ?lang=) على الصفحة كلها
+  applyLanguage(currentLang);
 
   // neon glow follows the pointer on project cards
   document.querySelectorAll(".card").forEach(function(card){
