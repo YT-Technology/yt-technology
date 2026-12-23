@@ -114,7 +114,8 @@
   .sec-head p{color:var(--muted); margin:4px 0 0; max-width:520px}
 
   /* project cards */
-  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  @media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
   @media(max-width:700px){.grid{grid-template-columns:1fr}}
   .card{position:relative; display:flex; flex-direction:column; border-radius:var(--radius);
     background:linear-gradient(180deg,var(--panel2),var(--panel));
@@ -379,28 +380,6 @@
       </div>
 
       <div class="grid">
-        <!-- YC Assistant -->
-        <a class="card reveal" href="https://yc-assistant.vercel.app" target="_blank" rel="noopener" aria-label="افتح موقع YC Assistant">
-          <div class="preview" aria-hidden="true">
-            <span class="live-badge"><i></i> مباشر الآن</span>
-            <div class="pv-bar"><span class="pv-dot on"></span><span class="pv-dot"></span><span class="pv-dot"></span>
-              <span class="pv-url">yc-assistant.vercel.app</span></div>
-            <div class="bubble me">ازاي أطوّر شغلي النهاردة؟</div>
-            <div class="bubble ai">خلينا نرتب أولوياتك خطوة بخطوة، ونبدأ بالأهم.</div>
-            <div class="pv-input">اسأل YC أي حاجة…<b>↑</b></div>
-          </div>
-          <div class="card-body">
-            <div class="card-top"><h3 class="en">YC Assistant</h3><span class="tag">ذكاء اصطناعي</span></div>
-            <p>مساعد ذكاء اصطناعي بواجهة محادثة أنيقة وحساب شخصي بيحفظ محادثاتك، مصمم يكون مساحة شغلك الذكية اليومية.</p>
-            <ul class="features">
-              <li>حساب شخصي ومحادثات محفوظة ترجع لها في أي وقت</li>
-              <li>مساحة عمل ذكية للمذاكرة والشغل والتخطيط</li>
-              <li>واجهة سريعة ومريحة على الموبايل والكمبيوتر</li>
-            </ul>
-            <div class="card-foot"><span class="open-link">افتح الموقع <span class="arrow">↖</span></span><span class="card-domain">yc-assistant.vercel.app</span></div>
-          </div>
-        </a>
-
         <!-- YT Finance -->
         <a class="card reveal" href="https://yt-finance-vert.vercel.app" target="_blank" rel="noopener" aria-label="افتح موقع YT Finance">
           <div class="preview" aria-hidden="true">
@@ -548,7 +527,6 @@
   <div class="wrap foot">
     <span><svg class="foot-logo" width="34" height="34" aria-hidden="true"><use href="#yt-logo"/></svg><span class="en" style="font-weight:800;color:var(--muted)">YT Technology</span> © 2026 — بنبني، مش بنستخدم بس.</span>
     <span>
-      <a href="https://yc-assistant.vercel.app" target="_blank" rel="noopener" class="en">YC Assistant</a> ·
       <a href="https://yt-finance-vert.vercel.app" target="_blank" rel="noopener" class="en">YT Finance</a> ·
       <a href="https://yc-calculator.vercel.app" target="_blank" rel="noopener" class="en">YC Calculator</a> ·
       <a href="https://yc-tools-nine.vercel.app" target="_blank" rel="noopener" class="en">YC Tools</a>
